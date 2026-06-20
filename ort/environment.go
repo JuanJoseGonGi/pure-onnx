@@ -45,6 +45,10 @@ var (
 	releaseValueFunc                   func(uintptr)
 	createSessionOptionsFunc           func(out *uintptr) uintptr
 	releaseSessionOptionsFunc          func(uintptr)
+	setIntraOpNumThreadsFunc           func(options uintptr, n int32) uintptr
+	setInterOpNumThreadsFunc           func(options uintptr, n int32) uintptr
+	enableProfilingFunc                func(options uintptr, profileFilePrefix uintptr) uintptr
+	appendExecutionProviderFunc        func(options uintptr, name uintptr, keys *uintptr, values *uintptr, numKeys uintptr) uintptr
 	createSessionFunc                  func(env uintptr, modelPath uintptr, sessionOptions uintptr, out *uintptr) uintptr
 	runSessionFunc                     func(session uintptr, runOptions uintptr, inputNames *uintptr, inputValues *uintptr, inputLen uintptr, outputNames *uintptr, outputLen uintptr, outputValues *uintptr) uintptr
 	releaseSessionFunc                 func(uintptr)
@@ -62,6 +66,10 @@ func clearORTGlobalsLocked() {
 	releaseValueFunc = nil
 	createSessionOptionsFunc = nil
 	releaseSessionOptionsFunc = nil
+	setIntraOpNumThreadsFunc = nil
+	setInterOpNumThreadsFunc = nil
+	enableProfilingFunc = nil
+	appendExecutionProviderFunc = nil
 	createSessionFunc = nil
 	runSessionFunc = nil
 	releaseSessionFunc = nil
@@ -156,6 +164,10 @@ func InitializeEnvironment() (err error) {
 	purego.RegisterFunc(&releaseValueFunc, ortAPI.ReleaseValue)
 	purego.RegisterFunc(&createSessionOptionsFunc, ortAPI.CreateSessionOptions)
 	purego.RegisterFunc(&releaseSessionOptionsFunc, ortAPI.ReleaseSessionOptions)
+	purego.RegisterFunc(&setIntraOpNumThreadsFunc, ortAPI.SetIntraOpNumThreads)
+	purego.RegisterFunc(&setInterOpNumThreadsFunc, ortAPI.SetInterOpNumThreads)
+	purego.RegisterFunc(&enableProfilingFunc, ortAPI.EnableProfiling)
+	purego.RegisterFunc(&appendExecutionProviderFunc, ortAPI.SessionOptionsAppendExecutionProvider)
 	purego.RegisterFunc(&createSessionFunc, ortAPI.CreateSession)
 	purego.RegisterFunc(&runSessionFunc, ortAPI.Run)
 	purego.RegisterFunc(&releaseSessionFunc, ortAPI.ReleaseSession)
